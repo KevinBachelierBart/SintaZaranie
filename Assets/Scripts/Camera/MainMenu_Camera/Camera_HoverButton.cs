@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class Camera_HoverButton : MonoBehaviour
 {
+    //[SerializeField] private Sounds_Manager m_soundManager;
+
     private Vector3 m_originalPosition;
     private Vector3 m_targetPosition;
 
