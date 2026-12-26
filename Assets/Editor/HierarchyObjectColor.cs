@@ -55,6 +55,12 @@ public class HierarchyObjectColor
                 textColor = Color.white;
             }
 
+            if (obj.name.Contains("Manager"))
+            {
+                backgroundColor = new Color(0.4f, 0.8f, 1f); // Bleu clair
+                textColor = Color.black;
+            }
+
             // Or you can use switch case
             //switch (obj.name)
             //{
