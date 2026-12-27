@@ -1,0 +1,37 @@
+{
+    "name": "Events2.0ForUnity",
+    "rootNamespace": "",
+    "references": [
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "com.unity.textmeshpro",
+            "expression": "1.0.0",
+            "define": "TEXTMESHPRO"
+        },
+        {
+            "name": "com.unity.textmeshpro",
+            "expression": "3.2.0",
+            "define": "TEXTMESHPRO_3_2_OR_NEWER"
+        },
+        {
+            "name": "com.unity.ugui",
+            "expression": "2.0.0",
+            "define": "TEXTMESHPRO"
+        },
+        {
+            "name": "com.unity.ugui",
+            "expression": "2.0.0",
+            "define": "UGUI_2_OR_NEWER"
+        }
+    ],
+    "noEngineReferences": false
+}

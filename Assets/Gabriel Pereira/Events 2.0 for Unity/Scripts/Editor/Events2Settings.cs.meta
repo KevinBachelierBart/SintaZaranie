@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 27d62775ebe6fe74b90895b95b050793
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 168031
+  packageName: Events 2.0 for Unity
+  packageVersion: 1.12.1
+  assetPath: Assets/Gabriel Pereira/Events 2.0 for Unity/Scripts/Editor/Events2Settings.cs
+  uploadId: 1016692
