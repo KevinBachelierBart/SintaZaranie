@@ -5,21 +5,24 @@ using UnityEngine.Audio;
 public class Sounds_Manager : MonoBehaviour
 {
     //[SerializeField] private AudioSource m_audioSource;
+    private Coroutine m_volumeCoroutine;
 
-
-    public void EnableRadioEffect_MainMenu(bool enable, AudioSource audiosource)
+    public void EnableRadioEffect_MainMenu(bool enable, AudioSource audioSource)
     {
+        if (m_volumeCoroutine != null)
+        {
+            StopCoroutine(m_volumeCoroutine);
+        }
+
         if (enable)
         {
-            PlayAudioFromRandomTime(audiosource);
-            StartCoroutine(SetVolume(audiosource, true));
+            if (!audioSource.isPlaying)
+            {
+                PlayAudioFromRandomTime(audioSource);
+            }
         }
-        else
-        {
-            StartCoroutine(SetVolume(audiosource, false));
-            StopAudio(audiosource);
 
-        }
+        m_volumeCoroutine = StartCoroutine(SetVolume(audioSource, enable));
     }
     public void PlayAudioFromRandomTime(AudioSource audiosource)
     {
@@ -36,22 +39,21 @@ public class Sounds_Manager : MonoBehaviour
 
     public IEnumerator SetVolume(AudioSource audioSource, bool enableRadio)
     {
-        float startVolume = enableRadio ? 0f : audioSource.volume;
+        float startVolume = audioSource.volume;
         float targetVolume = enableRadio ? 1f : 0f;
 
-        if (enableRadio)
-        {
-            audioSource.volume = 0f;
-            audioSource.Play();
-        }
-
         float timer = 0f;
+        float duration = 1f;
 
-        while (timer < 1)
+        while (timer < duration)
         {
             timer += Time.deltaTime;
 
-            audioSource.volume = Mathf.Lerp(startVolume, targetVolume, timer / 1);
+            audioSource.volume = Mathf.Lerp(
+                startVolume,
+                targetVolume,
+                timer / duration
+            );
 
             yield return null;
         }
@@ -62,5 +64,7 @@ public class Sounds_Manager : MonoBehaviour
         {
             audioSource.Stop();
         }
+
+        m_volumeCoroutine = null;
     }
 }
